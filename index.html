@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zek Developer Software Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #050814;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(5, 8, 20, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .logo span {
+      color: #9b5cff;
+    }
+
+    .menu {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .menu a:hover {
+      color: #9b5cff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #fff;
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 38px rgba(168, 85, 247, 0.55);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-secondary:hover {
+      border-color: #9b5cff;
+      transform: translateY(-3px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 0 80px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.45), transparent 65%);
+      right: -160px;
+      top: 120px;
+      filter: blur(20px);
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: rgba(124, 58, 237, 0.12);
+      border-radius: 999px;
+      color: #d8b4fe;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 7vw, 5.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      margin-bottom: 24px;
+    }
+
+    h1 span,
+    .gradient-text {
+      background: linear-gradient(135deg, #fff, #a855f7 45%, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.15rem;
+      line-height: 1.75;
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      font-size: 1.45rem;
+      color: #fff;
+    }
+
+    .stat small {
+      display: block;
+      margin-top: 6px;
+      color: #94a3b8;
+    }
+
+    .preview-card {
+      position: relative;
+      padding: 24px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.13);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+    }
+
+    .browser {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .browser-top {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #7c3aed;
+    }
+
+    .browser-content {
+      padding: 34px;
+      min-height: 420px;
+      background:
+        radial-gradient(circle at top right, rgba(168, 85, 247, 0.28), transparent 35%),
+        linear-gradient(135deg, #0b1020, #111827);
+    }
+
+    .mini-title {
+      font-size: 2.25rem;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      margin-bottom: 14px;
+    }
+
+    .mini-line {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      margin: 14px 0;
+    }
+
+    .mini-line.w1 { width: 92%; }
+    .mini-line.w2 { width: 74%; }
+    .mini-line.w3 { width: 58%; }
+
+    .mini-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-box {
+      height: 110px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 16px;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 52px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      margin-bottom: 18px;
+    }
+
+    .section-title p {
+      color: #94a3b8;
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 28px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.09);
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(168, 85, 247, 0.5);
+      background: rgba(124,58,237,0.08);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .card p,
+    .card li {
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      position: relative;
+      padding: 32px;
+      border-radius: 32px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.11);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.featured {
+      border: 2px solid #9b5cff;
+      box-shadow: 0 0 45px rgba(168, 85, 247, 0.18);
+      transform: translateY(-14px);
+    }
+
+    .tag {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .price-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      margin: 12px 0 20px;
+    }
+
+    .price small {
+      font-size: 1rem;
+      color: #94a3b8;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+      margin: 18px 0 26px;
+    }
+
+    li::before {
+      content: "✓";
+      color: #a855f7;
+      font-weight: 900;
+      margin-right: 10px;
+    }
+
+    .price-card .btn {
+      margin-top: auto;
+    }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .extra {
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .extra strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-top: 12px;
+      color: #a855f7;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .step span {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(168, 85, 247, 0.15);
+      color: #d8b4fe;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .cta {
+      padding: 60px;
+      border-radius: 40px;
+      background:
+        radial-gradient(circle at top right, rgba(168,85,247,0.35), transparent 38%),
+        linear-gradient(135deg, rgba(124,58,237,0.2), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      letter-spacing: -0.06em;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .cta p {
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .menu {
+        display: none;
+      }
+
+      .hero-grid,
+      .services,
+      .pricing,
+      .extras-grid,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card.featured {
+        transform: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 130px;
+      }
+
+      .cta {
+        padding: 36px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">Zek Developer <span>Software Service</span></a>
+        <div class="menu">
+          <a href="#servicos">Serviços</a>
+          <a href="#precos">Preços</a>
+          <a href="#extras">Extras</a>
+          <a href="#processo">Processo</a>
+          <a href="https://instagram.com/zekdvloper" target="_blank">Instagram</a>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/5592994025500?text=Olá,%20quero%20uma%20landing%20page" target="_blank">Chamar no WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">⚡ Landing pages profissionais a partir de R$230</div>
+          <h1>Sua empresa <span>presente online</span> com visual de respeito.</h1>
+          <p>Eu crio landing pages modernas, rápidas e estratégicas para pequenos negócios venderem mais, receberem orçamentos e passarem mais confiança na internet.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#precos">Ver pacotes</a>
+            <a class="btn btn-secondary" href="https://wa.me/5592994025500?text=Olá,%20quero%20solicitar%20um%20orçamento" target="_blank">Solicitar orçamento</a>
+            <a class="btn btn-secondary" href="https://instagram.com/zekdvloper" target="_blank">Instagram</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>R$230+</strong><small>preço inicial</small></div>
+            <div class="stat"><strong>100%</strong><small>responsivo</small></div>
+            <div class="stat"><strong>WhatsApp</strong><small>pronto para vender</small></div>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="browser">
+            <div class="browser-top">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="browser-content">
+              <div class="badge">Site para negócios locais</div>
+              <div class="mini-title">Landing Page Premium</div>
+              <div class="mini-line w1"></div>
+              <div class="mini-line w2"></div>
+              <div class="mini-line w3"></div>
+              <div class="hero-actions" style="margin-top: 24px; margin-bottom: 0;">
+                <span class="btn btn-primary">Falar no WhatsApp</span>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-box">🚀<br><br>Rápida</div>
+                <div class="mini-box">📱<br><br>Responsiva</div>
+                <div class="mini-box">🎯<br><br>Estratégica</div>
+                <div class="mini-box">💼<br><br>Profissional</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-title">
+          <h2>O que eu entrego</h2>
+          <p>Não é só uma página bonita. É uma vitrine digital feita para transformar visitantes em clientes.</p>
+        </div>
+        <div class="services">
+          <div class="card">
+            <div class="icon">🎨</div>
+            <h3>Design profissional</h3>
+            <p>Visual moderno, organizado e adaptado para o tipo de empresa: barbearia, padaria, ótica, escola, loja e muito mais.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📲</div>
+            <h3>Foco em contato</h3>
+            <p>Botões diretos para WhatsApp e Instagram, facilitando orçamento, pedidos, agendamentos e atendimento.</p>
+          </div>
+          <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>Performance</h3>
+            <p>Código limpo, página leve, responsiva e pronta para abrir bem no celular, tablet e computador.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="precos">
+      <div class="container">
+        <div class="section-title">
+          <h2>Planos de landing page</h2>
+          <p>Escolha o pacote ideal para o momento do seu negócio. Todos podem ser personalizados conforme a necessidade.</p>
+        </div>
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Start</h3>
+            <p>Para começar com presença online profissional.</p>
+            <div class="price"><small>a partir de</small><br>R$230</div>
+            <ul>
+              <li>1 página</li>
+              <li>Responsivo para celular e PC</li>
+              <li>Botão WhatsApp</li>
+              <li>Integração Instagram</li>
+              <li>Animações básicas</li>
+              <li>Hospedagem no GitHub Pages</li>
+              <li>Até 5 seções</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://wa.me/5592994025500?text=Quero%20o%20plano%20Start%20de%20R$230" target="_blank">Quero esse</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="tag">MAIS ESCOLHIDA</span>
+            <h3>Pro</h3>
+            <p>Para quem quer uma página mais forte e completa.</p>
+            <div class="price"><small>a partir de</small><br>R$350</div>
+            <ul>
+              <li>Tudo da Start</li>
+              <li>Design mais premium</li>
+              <li>Formulário de captura</li>
+              <li>SEO básico</li>
+              <li>Animações avançadas</li>
+              <li>Galeria de imagens</li>
+              <li>Até 8 seções</li>
+            </ul>
+            <a class="btn btn-primary" href="https://wa.me/5592994025500?text=Quero%20o%20plano%20Pro%20de%20R$350" target="_blank">Quero esse</a>
+          </div>
+
+          <div class="price-card">
+            <h3>Premium</h3>
+            <p>Para projetos mais personalizados e avançados.</p>
+            <div class="price"><small>a partir de</small><br>R$500+</div>
+            <ul>
+              <li>Visual totalmente personalizado</li>
+              <li>Backend simples</li>
+              <li>Painel/Admin básico</li>
+              <li>Integrações com APIs</li>
+              <li>IA ou chatbot</li>
+              <li>Agendamento online</li>
+              <li>Sistema de pedidos/orçamentos</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://wa.me/5592994025500?text=Quero%20um%20orçamento%20Premium" target="_blank">Pedir orçamento</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="extras">
+      <div class="container">
+        <div class="section-title">
+          <h2>Extras disponíveis</h2>
+          <p>Adicione recursos conforme o projeto crescer.</p>
+        </div>
+        <div class="extras-grid">
+          <div class="extra">📄 Página extra <strong>+ R$70</strong></div>
+          <div class="extra">⚡ Entrega rápida <strong>+ R$100</strong></div>
+          <div class="extra">🌐 Domínio + configuração <strong>+ R$80</strong></div>
+          <div class="extra">🛠️ Manutenção mensal <strong>R$50 - R$100</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo">
+      <div class="container">
+        <div class="section-title">
+          <h2>Como funciona</h2>
+          <p>Processo simples, direto e profissional.</p>
+        </div>
+        <div class="process">
+          <div class="step"><span>1</span><h3>Briefing</h3><p>Você me passa nome, logo, contatos, fotos e objetivo da página.</p></div>
+          <div class="step"><span>2</span><h3>Criação</h3><p>Eu desenvolvo o layout e a estrutura da landing page.</p></div>
+          <div class="step"><span>3</span><h3>Ajustes</h3><p>A gente revisa textos, cores, seções e detalhes finais.</p></div>
+          <div class="step"><span>4</span><h3>Entrega</h3><p>Site pronto, responsivo e publicado para o cliente acessar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h2>Vamos colocar sua empresa online?</h2>
+          <p>Me chama no WhatsApp, manda a ideia do negócio e eu preparo um orçamento personalizado para sua landing page.</p>
+          <a class="btn btn-primary" href="https://wa.me/5592994025500?text=Olá,%20quero%20uma%20landing%20page%20profissional" target="_blank">Falar agora no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Zek Developer Software Service — Landing pages, automações, sistemas e soluções digitais.</p>
+    </div>
+  </footer>
+</body>
+</html>
